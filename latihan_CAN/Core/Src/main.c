@@ -128,13 +128,13 @@ int main(void)
   MX_GPIO_Init();
   MX_CAN_Init();
   /* USER CODE BEGIN 2 */
-//	FilterStatus = CAN_Init();
-//	TxHeader.DLC = 8;
-//			TxHeader.ExtId = 0x00;
-//			TxHeader.StdId = 0xFF;
-//			TxHeader.IDE = CAN_ID_STD;
-//			TxHeader.RTR = CAN_RTR_DATA;
-//			TxHeader.TransmitGlobalTime = DISABLE;
+	FilterStatus = CAN_Init();
+	TxHeader.DLC = 8;
+			TxHeader.ExtId = 0x00;
+			TxHeader.StdId = 0xFF;
+			TxHeader.IDE = CAN_ID_STD;
+			TxHeader.RTR = CAN_RTR_DATA;
+			TxHeader.TransmitGlobalTime = DISABLE;
 //	HAL_CAN_AddTxMessage(&hcan, &TxHeader, PESANKOE, &TxMailbox);
 
   /* USER CODE END 2 */
@@ -143,20 +143,20 @@ int main(void)
   /* USER CODE BEGIN WHILE */
 	while (1)
 	{
-		TxHeader.DLC = 8;
-		TxHeader.ExtId = 0x00;
-		TxHeader.StdId = 0xFF;
-		TxHeader.IDE = CAN_ID_STD;
-		TxHeader.RTR = CAN_RTR_DATA;
-		TxHeader.TransmitGlobalTime = DISABLE;
+//		TxHeader.DLC = 8;
+//		TxHeader.ExtId = 0x00;
+//		TxHeader.StdId = 0xFF;
+//		TxHeader.IDE = CAN_ID_STD;
+//		TxHeader.RTR = CAN_RTR_DATA;
+//		TxHeader.TransmitGlobalTime = DISABLE;
 
-		if (HAL_CAN_AddTxMessage(&hcan, &TxHeader, PESANKOE, &TxMailbox) == HAL_OK){
-			pesanKekirim++;
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
-		} else {
-			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
-		}
-		HAL_Delay(20);
+//		if (HAL_CAN_AddTxMessage(&hcan, &TxHeader, PESANKOE, &TxMailbox) == HAL_OK){
+//			pesanKekirim++;
+//			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_SET);
+//		} else {
+//			HAL_GPIO_WritePin(GPIOC, GPIO_PIN_13, GPIO_PIN_RESET);
+//		}
+//		HAL_Delay(500);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
